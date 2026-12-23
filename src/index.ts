@@ -781,13 +781,15 @@ export function reduce<T, K extends keyof T, Out>(
 	return createArray(collection).reduce(fn as any, accumulator);
 }
 
+declare const mapBrand: unique symbol;
+
 /**
  * Returns new collection with each element as result of it being called on iteratee function
  */
 
 // overloaded signatures
 export function map<T, K extends keyof T>(collection: T[], iteratee: K): T[K][];
-export function map<T, Out>(
+export function map<T, Out = T>(
 	collection: T[],
 	iteratee?: (item: T, index: number, collection: T[]) => Out,
 ): Out[];
@@ -799,6 +801,9 @@ export function map<T, K extends keyof T, Out>(
 ): Out[] {
 	const fn = createIteratee<T, K, Out>(iteratee as any);
 	return createArray(collection).map(fn);
+}
+export declare namespace map {
+	const brand: typeof mapBrand;
 }
 
 export function flatMap<T, K extends keyof T, Out>(
