@@ -1,6 +1,6 @@
 {
 	"name": "mixed-bag",
-	"version": "0.15.4",
+	"version": "0.16.0",
 	"description": "A modern lodash variant for modern browsers",
 	"keywords": [
 		"lodash",
