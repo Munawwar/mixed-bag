@@ -4,6 +4,8 @@
 		"target": "ES2022",
 		"module": "NodeNext",
 		"moduleResolution": "nodenext",
-		"esModuleInterop": true
-	}
+		"esModuleInterop": true,
+		"types": ["mocha", "node"]
+	},
+	"exclude": ["__ignore__", "dist"]
 }
